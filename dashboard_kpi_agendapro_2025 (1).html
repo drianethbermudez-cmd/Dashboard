@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard KPI Ventas - Agenda Pro (Simulado 2025)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  h1 { margin-bottom: 4px; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0 24px;
+  }
+  .card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
+  canvas { max-width: 100%; height: 360px !important; }
+  .footnote { color: #555; font-size: 12px; margin-top: 16px; }
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<h1>Dashboard KPI Ventas - Agenda Pro</h1>
+<p>Período: Enero – Diciembre 2025 (datos simulados)</p>
+
+<div class="kpi-grid">
+  <div class="card">
+    <strong>Leads promedio/mes</strong><br>133.2
+  </div>
+  <div class="card">
+    <strong>Conversión promedio</strong><br>17.1%
+  </div>
+  <div class="card">
+    <strong>MRR nuevo total (USD)</strong><br>9777
+  </div>
+  <div class="card">
+    <strong>Cumplimiento promedio</strong><br>86.8%
+  </div>
+</div>
+
+<div class="card">
+  <h3>Ventas vs Meta por mes (USD)</h3>
+  <canvas id="barChart"></canvas>
+</div>
+
+<div class="card">
+  <h3>Acumulado anual de ventas (USD)</h3>
+  <canvas id="lineChart"></canvas>
+</div>
+
+<div class="card">
+  <h3>Distribución de ingresos por plan (Año)</h3>
+  <canvas id="pieChart"></canvas>
+</div>
+
+<p class="footnote">Fuente: simulación basada en 120–150 leads/mes, 15–20% de conversión y precios por plan de Agenda Pro. Este tablero es demostrativo para examen.</p>
+
+<script>
+const labels = ['Ene 2025', 'Feb 2025', 'Mar 2025', 'Abr 2025', 'May 2025', 'Jun 2025', 'Jul 2025', 'Ago 2025', 'Sep 2025', 'Oct 2025', 'Nov 2025', 'Dic 2025'];
+const ventas = [788, 807, 740, 807, 914, 866, 541, 788, 939, 914, 807, 866];
+const metas = [800, 800, 800, 900, 900, 900, 1000, 1000, 1000, 1100, 1100, 1100];
+const acumulado = ventas.reduce((acc, v, i) => { acc.push((acc[i-1]||0)+v); return acc; }, []);
+const ingresosPlan = [
+  2622,
+  2407,
+  2360,
+  2388
+];
+
+// Barras Ventas vs Meta
+new Chart(document.getElementById('barChart'), {
+  type: 'bar',
+  data: {
+    labels: labels,
+    datasets: [
+      { label: 'Ventas (USD)', data: ventas },
+      { label: 'Meta (USD)', data: metas, type: 'line' }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top' } }
+  }
+});
+
+// Línea Acumulado
+new Chart(document.getElementById('lineChart'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [{ label: 'Acumulado (USD)', data: acumulado }]
+  },
+  options: { responsive: true }
+});
+
+// Pie por plan
+new Chart(document.getElementById('pieChart'), {
+  type: 'pie',
+  data: {
+    labels: ['Individual', 'Básico', 'Premium', 'Pro'],
+    datasets: [{ data: ingresosPlan }]
+  },
+  options: { responsive: true }
+});
+</script>
+</body>
+</html>
